@@ -112,7 +112,17 @@
 .mk-about-purpose h2 { font-size: 1.4rem; margin-bottom: .35rem; }
 .mk-about-purpose ul, .mk-studio-tools ul { display: flex; flex-wrap: wrap; gap: .45rem; }
 .mk-about-purpose li, .mk-studio-tools li { border: 1px solid var(--mk-line); border-radius: 20px; padding: .3rem .65rem; font-size: .82rem; }
+.mk-about-services { grid-column: 1 / -1; border-top: 1px solid var(--mk-line); padding-top: 1.5rem; }
+.mk-about-service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.mk-about-service-grid > section { padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--mk-line); border-radius: 8px; background: var(--mk-panel); }
+.mk-about-service-grid h3 { margin-bottom: .8rem; }
+.mk-about-service-grid li { padding-block: .65rem; border-top: 1px solid var(--mk-line); }
+.mk-about-service-grid li:last-child { padding-bottom: 0; }
+.mk-about-service-grid a { display: inline-flex; align-items: center; gap: .4rem; color: var(--mk-accent); font-weight: 700; }
+.mk-about-service-grid a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.mk-about-service-grid p { margin-top: .2rem; font-size: .92rem; }
 .mk-about-next { grid-column: 1 / -1; border-top: 1px solid var(--mk-line); padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.mk-about-next p { margin-top: .5rem; max-width: 44rem; }
 
 .mk-studio {
   --mk-bg: #201522; --mk-panel: #2c2030; --mk-ink: #fff3f7; --mk-muted: #e0ccda; --mk-accent: #ffb6cb;
@@ -262,7 +272,7 @@
 }
 
 @media (max-width: 760px) {
-  .mk-caption-split, .mk-about-layout, .mk-roadmap-layout, .mk-contact-layout, .mk-tutor-layout,
+  .mk-caption-split, .mk-about-layout, .mk-about-service-grid, .mk-roadmap-layout, .mk-contact-layout, .mk-tutor-layout,
   .mk-studio-index, .mk-studio-project { grid-template-columns: minmax(0, 1fr); }
   .mk-studio-index nav { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .8rem; }
   .mk-division-hero > .mk-frame, .mk-division-wide .mk-division-hero > .mk-frame,
