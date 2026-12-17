@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark">
-      <body>
+      {/* Browser extensions can add attributes to body before React hydrates. */}
+      <body suppressHydrationWarning>
         <a href="#main" className="skip-link">Skip to content</a>
         <Navbar />
         <main id="main">{children}</main>
