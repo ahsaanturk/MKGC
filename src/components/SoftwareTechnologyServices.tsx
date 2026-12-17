@@ -556,7 +556,7 @@ export default function SoftwareTechnologyServices() {
           Innovating Technology. Empowering Businesses. Building the Digital Future.
         </p>
         <Link
-          href="/contact?subject=Software%20and%20Technology%20Inquiry"
+          href="/contact?division=software&subject=Software%20and%20Technology%20Inquiry"
           className="mt-6 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#AA8520] px-5 py-3 text-sm font-bold text-black transition hover:brightness-110"
         >
           Discuss Your Project

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { contactLocation, defaultContactNumber, defaultContactPhoneHref } from "@/data/contact";
 
 function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -103,13 +104,13 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#D4AF37]" />
-                <a href="tel:+923211234567" className="hover:text-[#D4AF37]">
-                  +92 321 1234567
+                <a href={defaultContactPhoneHref} className="hover:text-[#D4AF37]">
+                  {defaultContactNumber}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <MapPin className="h-4 w-4 shrink-0 text-[#D4AF37]" />
-                <span>Lahore, Pakistan</span>
+                <span>{contactLocation}</span>
               </li>
             </ul>
           </div>
@@ -166,10 +167,8 @@ export default function Footer() {
       <div className="border-t border-[#8A181A]/30 bg-[#40080B] py-3 text-center text-[11px] text-[#D8CEBE]">
         <div className="mx-auto max-w-7xl px-4">
           <p className="tracking-wide">
-            © 2024 MK Group of Companies. All Rights Reserved. &nbsp;|&nbsp; Designed for{" "}
-            <span className="text-[#F5E29E]">mkgc.com.pk</span> &nbsp;|&nbsp;{" "}
-            <Link href="/privacy" className="hover:underline">Privacy Policy</Link> &nbsp;|&nbsp;{" "}
-            <Link href="/terms" className="hover:underline">Terms & Conditions</Link>
+            © {new Date().getFullYear()} MK Group of Companies. All Rights Reserved. &nbsp;|&nbsp; Designed for{" "}
+            <span className="text-[#F5E29E]">mkgc.com.pk</span>
           </p>
         </div>
       </div>

@@ -6,10 +6,14 @@ import { usePathname } from "next/navigation";
 import { Menu, X, PhoneCall } from "lucide-react";
 import MKLogo from "./MKLogo";
 
+const educationHref = "/companies/education";
+
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Our Companies", href: "/companies" },
+  { name: "Education", href: educationHref },
+  { name: "Creative Services", href: "/services" },
   { name: "Shopping Mall", href: "/shopping-mall" },
   { name: "Contact", href: "/contact" },
 ];
@@ -17,6 +21,10 @@ const navLinks = [
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const activeHref = pathname === "/education" || pathname.startsWith("/education/")
+    ? educationHref
+    : navLinks.find(({ href }) => href === pathname)?.href
+      ?? (pathname.startsWith("/companies/") ? "/companies" : null);
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#080706]">
@@ -27,15 +35,13 @@ export default function Navbar() {
         </div>
 
         {/* Center: Desktop Navigation Links */}
-        <nav className="hidden items-center space-x-7 md:flex lg:space-x-8">
+        <nav aria-label="Main navigation" className="hidden items-center gap-4 lg:flex xl:gap-7">
           {navLinks.map((link) => {
-            const isActive =
-              pathname === link.href ||
-              (link.href === "/companies" && pathname.startsWith("/companies/"));
+            const isActive = activeHref === link.href;
             return (
               <Link
                 key={link.name}
-                href={link.href}
+                href={link.href} aria-current={isActive ? "page" : undefined}
                 className={`relative pb-1 text-sm font-semibold tracking-normal transition-colors duration-200 ${
                   isActive
                     ? "text-[#F5E29E]"
@@ -52,7 +58,7 @@ export default function Navbar() {
         </nav>
 
         {/* Right: Get in Touch Button (Desktop) */}
-        <div className="hidden items-center md:flex">
+        <div className="hidden items-center lg:flex">
           <Link
             href="/contact"
             className="inline-flex items-center justify-center rounded-xl bg-[#821315] px-6 py-2.5 text-sm font-bold text-white shadow-[0_2px_10px_rgba(130,19,21,0.5)] transition-all duration-200 hover:bg-[#96181b] hover:shadow-[0_4px_16px_rgba(130,19,21,0.7)] active:scale-95"
@@ -62,12 +68,12 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Hamburger Button */}
-        <div className="flex items-center md:hidden">
+        <div className="flex items-center lg:hidden">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="rounded-lg p-2 text-zinc-300 hover:bg-zinc-800/60 hover:text-[#D4AF37]"
-            aria-label="Toggle menu"
+            aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -79,16 +85,14 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="border-b border-[#D4AF37]/20 bg-[#0c0a08] px-6 pb-6 pt-3 md:hidden">
-          <nav className="flex flex-col space-y-3">
+        <div className="border-b border-[#D4AF37]/20 bg-[#0c0a08] px-6 pb-6 pt-3 lg:hidden">
+          <nav aria-label="Main navigation" className="flex flex-col space-y-3">
             {navLinks.map((link) => {
-              const isActive =
-                pathname === link.href ||
-                (link.href === "/companies" && pathname.startsWith("/companies/"));
+              const isActive = activeHref === link.href;
               return (
                 <Link
                   key={link.name}
-                  href={link.href}
+                  href={link.href} aria-current={isActive ? "page" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-base transition-colors ${
                     isActive
