@@ -4,7 +4,7 @@
 
 - `DATA` contains nine WhatsApp CV images and one brief. The brief covers 12 divisions, Muhammad Anas's creative services, the company history, and four proposed projects. The current educator data imports seven full CV images from the empty `DATA/Education` folder. Replace those imports with the extracted portraits during implementation.
 - `DATA/Profile Photos` contains nine WebP portraits. Add Raja Jawad for school tutoring and basic computer support, and Mohammad Sadaqat for physical education, sports coaching, and tutoring. Use the CVs to list subjects, grade levels, and teaching formats. Route inquiries through MKGC's contact form.
-- The brief names Mazhar Khan as chairman and gives 2020 as the founding year. The current About page shows 2015. Confirm the founding year, FBR registration, and company contact details before publishing. The mall brief describes products and delivery. The current page lists a physical location, opening hours, dining, and a cinema. Use confirmed amenities and figures on the mall and division pages.
+- Mazhar Khan is the chairman and MKGC has operated since 2020. The homepage and About page use the confirmed year. Confirm FBR registration before publishing it. The mall brief describes products and delivery. Use confirmed amenities and figures on the mall and division pages.
 
 ## Page designs
 

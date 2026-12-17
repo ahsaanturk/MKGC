@@ -11,6 +11,8 @@ export interface Company {
   colorScheme: string;
 }
 
+export const mkgcStartYear = 2020;
+
 export const companies: Company[] = [
   {
     id: "marketing",

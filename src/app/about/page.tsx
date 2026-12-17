@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import EditorialPhoto from "@/components/EditorialPhoto";
 import InsidePage, { PageLink } from "@/components/InsidePage";
 import MetricStrip from "@/components/MetricStrip";
-import { companies } from "@/data/companies";
+import { companies, mkgcStartYear } from "@/data/companies";
 import { upcomingProjects } from "@/data/upcoming";
 
 export const metadata: Metadata = { title: "About MKGC" };
@@ -15,7 +15,7 @@ export default function AboutPage() {
       <header className="mk-about-opening">
         <p className="mk-kicker">Mazhar Khan Group of Companies</p>
         <h1>From MK Marketing to MKGC</h1>
-        <p className="mk-lede">MKGC traces its roots to 2020, when Chairman Mazhar Khan started MK Marketing. The group now connects people with education, business services, property support, and technology.</p>
+        <p className="mk-lede">MKGC traces its roots to {mkgcStartYear}, when Chairman Mazhar Khan started MK Marketing. The group now connects people with education, business services, property support, and technology.</p>
         <PageLink href="/companies">Explore our divisions</PageLink>
       </header>
       <EditorialPhoto className="mk-about-photo" photo={{ collection: "business", tile: 0 }} />
