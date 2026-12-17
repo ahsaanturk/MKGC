@@ -69,7 +69,7 @@ export default function HeroSection() {
             <div className="mt-8 flex flex-wrap items-center gap-5 pt-3 text-xs text-white">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-[#D4AF37]" />
-                <span className="font-semibold text-zinc-100">Since {mkgcStartYear}</span>
+                <span className="font-semibold text-zinc-100">Est. {mkgcStartYear}</span>
               </div>
 
               <div className="flex items-center gap-2">

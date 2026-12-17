@@ -14,8 +14,9 @@ export default function CompanyDirectory() {
   const search = query.trim().toLowerCase();
   const results = directory.filter((company) => {
     const page = divisionPages[company.id];
+    const offers = page.offers.flatMap(({ title, description, items }) => [title, description, ...(items ?? [])]);
     return (!category || company.category === category) &&
-      [company.name, company.category, page.summary, ...page.offers.map(({ title }) => title), ...company.services]
+      [company.name, company.category, page.summary, ...offers, ...company.services]
         .some((value) => value.toLowerCase().includes(search));
   });
 

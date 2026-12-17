@@ -1,30 +1,51 @@
+import type { EditorialPhoto } from "@/data/division-stories";
+import { marketingServices } from "@/data/marketing";
+
 type DivisionPage = {
   headline: string;
   summary: string;
   section: string;
   inquiry: string;
-  offers: { title: string; description: string; href?: string }[];
+  offers: {
+    title: string;
+    description: string;
+    href?: string;
+    linkLabel?: string;
+    photo?: EditorialPhoto;
+    items?: string[];
+  }[];
 };
 
 export const divisionPages: Record<string, DivisionPage> = {
   "marketing": {
-    headline: "Campaign strategy and branding",
-    summary: "Plan the message, audience, and channels for your next launch.",
-    section: "Campaign planning", inquiry: "Start a campaign brief",
-    offers: [
-      { title: "Set the goal", description: "Define the audience, market, and outcome you want." },
-      { title: "Build the brand", description: "Develop your positioning, messaging, and visual identity." },
-      { title: "Plan the rollout", description: "Choose the channels, deliverables, and launch schedule." },
-    ],
+    headline: "Marketing, printing and advertising",
+    summary: "Plan your campaign, design your brand, print your materials, and promote your business across outdoor, retail, and digital channels.",
+    section: "Marketing services", inquiry: "Request a marketing quote",
+    offers: marketingServices,
   },
   "real-estate": {
-    headline: "Find the right property",
-    summary: "Get help buying, selling, or evaluating residential and commercial property.",
-    section: "Property services", inquiry: "Share your property requirements",
+    headline: "Property sales and purchases",
+    summary: "MK Real Estate helps buyers and sellers with houses, plots, shops, offices, and other residential and commercial properties.",
+    section: "Property dealing services", inquiry: "Talk to MK Real Estate",
     offers: [
-      { title: "Buy property", description: "Discuss plots, houses, and your preferred location and budget." },
-      { title: "Sell property", description: "Share your property details and timeline, and ask about the steps and paperwork involved." },
-      { title: "Commercial property", description: "Discuss requirements for a shop, office, or commercial investment." },
+      {
+        title: "Buy property",
+        description: "Share the type of property you want, your preferred location, and your budget. We'll help you discuss suitable options and arrange viewings.",
+        href: "/contact?division=real-estate&subject=Property+purchase+inquiry",
+        linkLabel: "Send a purchase inquiry",
+      },
+      {
+        title: "Sell property",
+        description: "Tell us about your property's type, location, size, and asking price. Ask about marketing the property, buyer inquiries, and the sale process.",
+        href: "/contact?division=real-estate&subject=Property+sale+inquiry",
+        linkLabel: "Send a sale inquiry",
+      },
+      {
+        title: "Commercial property",
+        description: "Buy or sell a shop, office, or commercial plot. Share the property's location and size and how you intend to use it.",
+        href: "/contact?division=real-estate&subject=Commercial+property+inquiry",
+        linkLabel: "Ask about commercial property",
+      },
     ],
   },
   "education": {

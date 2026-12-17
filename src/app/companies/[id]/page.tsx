@@ -13,6 +13,7 @@ import { divisionStories } from "@/data/division-stories";
 import { divisionPages } from "@/data/division-pages";
 import { educators } from "@/data/educators";
 import { shoppingCategories } from "@/data/mall-catalog";
+import { marketingPackages } from "@/data/marketing";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -40,7 +41,8 @@ export default async function CompanyPage({ params }: Props) {
   const page = divisionPages[id];
   const story = divisionStories[id];
   const destination = destinations[id];
-  const contact = inquiryLink(id, "Inquiry regarding " + company.name);
+  const isMarketing = id === "marketing";
+  const contact = inquiryLink(id, isMarketing ? "MK Marketing quote" : "Inquiry regarding " + company.name);
   const palette = { "--mk-accent": story.accent, "--mk-tint": story.backdrop } as CSSProperties;
   const metrics = [{ label: page.section, value: page.offers.length }];
   if (id === "education") metrics.push({ label: "Listed educators", value: educators.length });
@@ -58,6 +60,7 @@ export default async function CompanyPage({ params }: Props) {
           <div className="mk-actions">
             {destination && <PageLink href={destination.href}>{destination.label}</PageLink>}
             <PageLink href={contact} secondary={Boolean(destination)}>{page.inquiry}</PageLink>
+            {isMarketing && <PageLink href="#packages" secondary>View advertising packages</PageLink>}
           </div>
         </div>
         <EditorialPhoto className="mk-division-photo" photo={story.photo} />
@@ -66,12 +69,30 @@ export default async function CompanyPage({ params }: Props) {
     <section className="mk-frame mk-division-offers">
       <div className="mk-offer-title"><h2>{page.section}</h2><MetricStrip metrics={metrics} /></div>
       <ul className="mk-offer-grid">
-        {page.offers.map(({ title, description, href }) => <li key={title}>
+        {page.offers.map(({ title, description, href, linkLabel, photo, items }) => <li key={title}>
+          {photo && <EditorialPhoto className="mk-offer-photo" photo={photo} />}
           <h3>{title}</h3>
           <p>{description}</p>
-          {href && <PageLink href={href} secondary>Explore {title.toLowerCase()}</PageLink>}
+          {items && <ul className="mk-marketing-details">{items.map((item) => <li key={item}>{item}</li>)}</ul>}
+          {href && <PageLink href={href} secondary>{linkLabel ?? "Explore " + title.toLowerCase()}</PageLink>}
         </li>)}
       </ul>
+      {isMarketing && <section className="mk-marketing-packages" id="packages" aria-labelledby="marketing-packages-title">
+        <div className="mk-offer-title">
+          <div>
+            <h2 id="marketing-packages-title">Advertising and marketing packages</h2>
+            <p>Request a quote based on your deliverables, print quantities, and any advertising placements.</p>
+          </div>
+          <MetricStrip metrics={[{ label: "Package options", value: marketingPackages.length }]} />
+        </div>
+        <ul className="mk-package-grid">
+          {marketingPackages.map(({ name, description, items }) => <li key={name}>
+            <h3>{name}</h3><p>{description}</p>
+            <ul className="mk-marketing-details">{items.map((item) => <li key={item}>{item}</li>)}</ul>
+            <PageLink href={inquiryLink("marketing", name + " package quote")}>Request a quote</PageLink>
+          </li>)}
+        </ul>
+      </section>}
       {id === "software" && <SoftwareTechnologyServices />}
       {id === "digital-marketing" && <DigitalMarketingServices />}
     </section>
